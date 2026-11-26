@@ -20,6 +20,13 @@ export function PlanSelectionModal({
   const [org, setOrg] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
+  const handleClose = () => {
+    setSubmitted(false);
+    setEmail("");
+    setOrg("");
+    onClose();
+  };
+
   if (!plan) return null;
 
   const price = billingCycle === "annual" ? plan.annualPricePerMonth : plan.monthlyPrice;
@@ -37,7 +44,7 @@ export function PlanSelectionModal({
       aria-modal="true"
       aria-labelledby="plan-modal-title"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) handleClose();
       }}
     >
       <div className="relative w-full max-w-lg rounded-2xl border border-slate-800 bg-[#070D1F] p-6 shadow-2xl sm:p-7">
@@ -52,7 +59,7 @@ export function PlanSelectionModal({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             aria-label="Close modal"
             className="rounded-lg border border-slate-800 p-1.5 text-slate-400 hover:border-slate-700 hover:text-white"
           >
@@ -80,7 +87,7 @@ export function PlanSelectionModal({
             <div className="flex justify-end gap-3">
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleClose}
                 className="rounded-lg bg-teal-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:bg-teal-400"
               >
                 Close
@@ -137,7 +144,7 @@ export function PlanSelectionModal({
             <div className="flex items-center justify-end gap-3 pt-2">
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleClose}
                 className="rounded-lg border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800"
               >
                 Cancel
