@@ -53,7 +53,7 @@ export function HeroMockDashboard() {
         </div>
 
         {/* Summary telemetry tiles */}
-        <div className="mt-4 grid grid-cols-3 gap-2.5">
+        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
           <div className="rounded-xl border border-slate-800 bg-slate-950/75 p-3">
             <div className="flex items-center justify-between text-cyan-300">
               <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
