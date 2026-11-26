@@ -10,10 +10,11 @@ __pycache__/
 *.sqlite
 *.sqlite3
 
-# Next.js build output
+# Next.js build output & TypeScript incremental cache
 frontend/.next/
 frontend/out/
 frontend/next-env.d.ts
+frontend/tsconfig.tsbuildinfo
 
 # Environment files
 .env
