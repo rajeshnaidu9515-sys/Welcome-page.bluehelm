@@ -5,25 +5,28 @@ import { BlueHelmLogoIcon, CloseIcon, MenuIcon } from "./Icons";
 
 interface NavbarProps {
   onRequestDemo: () => void;
-  onSelectSupplyChain: () => void;
+  onLoginClick?: () => void;
+  currentUser?: import("@/types/api").UserProfile | null;
+  onOpenDashboard?: () => void;
 }
 
 const NAV_LINKS = [
   { label: "Platform", href: "#platform" },
   { label: "Modules", href: "#modules" },
-  { label: "Use Cases", href: "#supply-chain", action: "supply-chain" as const },
-  { label: "Pricing", href: "#free-report" },
+  { label: "Pricing", href: "#pricing" },
   { label: "Resources", href: "#recognition" },
 ];
 
-export function Navbar({ onRequestDemo, onSelectSupplyChain }: NavbarProps) {
+export function Navbar({
+  onRequestDemo,
+  onLoginClick,
+  currentUser,
+  onOpenDashboard,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleLinkClick = (action?: "supply-chain") => {
+  const handleLinkClick = () => {
     setMobileOpen(false);
-    if (action === "supply-chain") {
-      onSelectSupplyChain();
-    }
   };
 
   return (
@@ -51,7 +54,7 @@ export function Navbar({ onRequestDemo, onSelectSupplyChain }: NavbarProps) {
               <li key={item.label}>
                 <a
                   href={item.href}
-                  onClick={() => handleLinkClick(item.action)}
+                  onClick={handleLinkClick}
                   className="text-sm font-medium text-slate-300 transition-colors hover:text-cyan-300 focus:outline-none focus-visible:text-cyan-300"
                 >
                   {item.label}
@@ -61,12 +64,24 @@ export function Navbar({ onRequestDemo, onSelectSupplyChain }: NavbarProps) {
           </ul>
 
           <div className="flex items-center gap-3 border-l border-slate-800 pl-6">
-            <a
-              href="#free-report"
-              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            >
-              Login
-            </a>
+            {currentUser ? (
+              <button
+                type="button"
+                onClick={onOpenDashboard}
+                className="flex items-center gap-1.5 rounded-lg border border-teal-500/40 bg-teal-500/10 px-3 py-1.5 text-xs font-semibold text-teal-300 hover:bg-teal-500/20"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+                Console ({currentUser.role})
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onLoginClick}
+                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                Login
+              </button>
+            )}
             <button
               type="button"
               onClick={onRequestDemo}
@@ -99,7 +114,7 @@ export function Navbar({ onRequestDemo, onSelectSupplyChain }: NavbarProps) {
               <li key={item.label}>
                 <a
                   href={item.href}
-                  onClick={() => handleLinkClick(item.action)}
+                  onClick={handleLinkClick}
                   className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-slate-800/70 hover:text-cyan-300"
                 >
                   {item.label}
@@ -108,13 +123,29 @@ export function Navbar({ onRequestDemo, onSelectSupplyChain }: NavbarProps) {
             ))}
           </ul>
           <div className="mt-4 flex flex-col gap-2 border-t border-slate-800 pt-4">
-            <a
-              href="#free-report"
-              onClick={() => setMobileOpen(false)}
-              className="rounded-lg border border-slate-700 px-4 py-2 text-center text-sm font-medium text-slate-200 hover:bg-slate-800"
-            >
-              Login
-            </a>
+            {currentUser ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenDashboard?.();
+                }}
+                className="rounded-lg border border-teal-500/40 bg-teal-500/10 px-4 py-2 text-center text-sm font-semibold text-teal-300"
+              >
+                Open Console ({currentUser.full_name})
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onLoginClick?.();
+                }}
+                className="rounded-lg border border-slate-700 px-4 py-2 text-center text-sm font-medium text-slate-200 hover:bg-slate-800"
+              >
+                Login
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {

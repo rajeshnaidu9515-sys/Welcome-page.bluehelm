@@ -50,3 +50,32 @@ export interface NewsletterResponse {
   status: "subscribed";
   created_at: string;
 }
+
+export interface LoginPayload {
+  email: string;
+  password: string;
+}
+
+export interface UserProfile {
+  id: string;
+  email: string;
+  full_name: string;
+  role: string;
+}
+
+export interface LoginResponse {
+  access_token: string;
+  token_type: "bearer";
+  user: UserProfile;
+}
+
+export interface DashboardSummaryResponse {
+  viewer: {
+    sub: string;
+    role: string;
+  };
+  metrics: {
+    report_requests_total: number;
+    newsletter_subscribers_total: number;
+  };
+}

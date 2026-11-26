@@ -6,12 +6,12 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import dashboard, health, modules, newsletter, report_requests
+from app.api.routes import auth, dashboard, health, modules, newsletter, report_requests
 from app.core.config import get_settings
 from app.core.security import SecurityHeadersMiddleware
 from app.db.connection import open_connection
 from app.db.migrator import apply_migrations
-from app.db.seed import seed_modules
+from app.db.seed import seed_modules, seed_users
 
 
 @asynccontextmanager
@@ -21,6 +21,7 @@ async def _lifespan(_app: FastAPI) -> AsyncGenerator[None, None]:
     try:
         apply_migrations(conn)
         seed_modules(conn)
+        seed_users(conn)
     finally:
         conn.close()
     yield
@@ -49,6 +50,7 @@ def create_app() -> FastAPI:
     )
 
     application.include_router(health.router, prefix="/api")
+    application.include_router(auth.router, prefix="/api")
     application.include_router(modules.router, prefix="/api")
     application.include_router(report_requests.router, prefix="/api")
     application.include_router(newsletter.router, prefix="/api")

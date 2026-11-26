@@ -44,18 +44,6 @@ const FOOTER_COLUMNS = [
     ],
   },
   {
-    title: "Use Cases",
-    links: [
-      { label: "Credential Leak Triage", href: "#modules", moduleSlug: "dark-web-monitoring" },
-      { label: "Ransomware Early Warning", href: "#modules", moduleSlug: "dark-web-monitoring" },
-      {
-        label: "Third-Party Risk",
-        href: "#modules",
-        moduleSlug: "supply-chain-intelligence",
-      },
-    ],
-  },
-  {
     title: "Resources",
     links: [
       { label: "Industry Recognition", href: "#recognition" },

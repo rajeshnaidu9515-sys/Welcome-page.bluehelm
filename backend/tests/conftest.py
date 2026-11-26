@@ -11,7 +11,7 @@ from app.core.config import Settings, get_settings
 from app.core.rate_limit import rate_limiter
 from app.db.connection import open_connection
 from app.db.migrator import apply_migrations
-from app.db.seed import seed_modules
+from app.db.seed import seed_modules, seed_users
 from app.main import create_app
 
 
@@ -32,6 +32,7 @@ def test_db_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     try:
         apply_migrations(conn)
         seed_modules(conn)
+        seed_users(conn)
     finally:
         conn.close()
 

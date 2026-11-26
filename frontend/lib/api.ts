@@ -88,3 +88,33 @@ export function subscribeNewsletter(
     body: JSON.stringify(payload),
   });
 }
+
+export function loginUser(
+  payload: import("@/types/api").LoginPayload
+): Promise<import("@/types/api").LoginResponse> {
+  return requestJson<import("@/types/api").LoginResponse>("/api/auth/login", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function fetchUserProfile(
+  token: string
+): Promise<import("@/types/api").UserProfile> {
+  return requestJson<import("@/types/api").UserProfile>("/api/auth/me", {
+    headers: { Authorization: `Bearer ${token}` },
+    cache: "no-store",
+  });
+}
+
+export function fetchDashboardSummary(
+  token: string
+): Promise<import("@/types/api").DashboardSummaryResponse> {
+  return requestJson<import("@/types/api").DashboardSummaryResponse>(
+    "/api/dashboard/summary",
+    {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: "no-store",
+    }
+  );
+}

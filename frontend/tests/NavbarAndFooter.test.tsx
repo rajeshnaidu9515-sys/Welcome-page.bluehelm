@@ -13,12 +13,10 @@ describe("Navbar, Recognition, Testimonials, and Footer", () => {
 
   it("renders navbar items and toggles mobile drawer cleanly", () => {
     const onRequestDemo = vi.fn();
-    const onSelectSupplyChain = vi.fn();
 
     render(
       <Navbar
         onRequestDemo={onRequestDemo}
-        onSelectSupplyChain={onSelectSupplyChain}
       />
     );
 
@@ -26,13 +24,12 @@ describe("Navbar, Recognition, Testimonials, and Footer", () => {
     for (const label of [
       "Platform",
       "Modules",
-      "Use Cases",
       "Pricing",
       "Resources",
-      "Login",
     ]) {
       expect(screen.getByRole("link", { name: label })).toBeInTheDocument();
     }
+    expect(screen.getByRole("button", { name: "Login" })).toBeInTheDocument();
 
     const menuButton = screen.getByRole("button", {
       name: /Open navigation menu/i,

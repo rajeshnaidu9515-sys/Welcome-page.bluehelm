@@ -4,6 +4,7 @@ import sqlite3
 from typing import Dict, List, TypedDict
 
 from app.core.config import get_settings
+from app.core.passwords import hash_password
 from app.db.connection import open_connection
 from app.db.migrator import apply_migrations
 
@@ -296,6 +297,42 @@ def seed_modules(conn: sqlite3.Connection) -> Dict[str, int]:
     }
 
 
+def seed_users(conn: sqlite3.Connection) -> int:
+    """Seed initial default security analyst and admin accounts with hashed passwords."""
+    initial_users = [
+        {
+            "id": "usr-analyst-001",
+            "email": "analyst@bluehelm.dev",
+            "password": "BlueHelmSecurePassword2026!",
+            "full_name": "Security Analyst",
+            "role": "analyst",
+        },
+        {
+            "id": "usr-admin-001",
+            "email": "admin@bluehelm.dev",
+            "password": "BlueHelmAdminPassword2026!",
+            "full_name": "Security Administrator",
+            "role": "admin",
+        },
+    ]
+
+    users_upserted = 0
+    with conn:
+        for u in initial_users:
+            existing = conn.execute("SELECT id FROM users WHERE email = ?;", (u["email"],)).fetchone()
+            if existing is None:
+                hashed = hash_password(u["password"])
+                conn.execute(
+                    """
+                    INSERT INTO users (id, email, hashed_password, full_name, role, is_active, created_at)
+                    VALUES (?, ?, ?, ?, ?, 1, '2026-11-26T00:00:00Z');
+                    """,
+                    (u["id"], u["email"], hashed, u["full_name"], u["role"]),
+                )
+                users_upserted += 1
+    return users_upserted
+
+
 def main() -> None:
     """CLI entrypoint: ensure migrations are applied and seed modules."""
     settings = get_settings()
@@ -303,9 +340,10 @@ def main() -> None:
     try:
         apply_migrations(conn)
         counts = seed_modules(conn)
+        users_count = seed_users(conn)
         print(
             f"Seed complete: {counts['modules_upserted']} modules, "
-            f"{counts['features_upserted']} features."
+            f"{counts['features_upserted']} features, {users_count} users."
         )
     finally:
         conn.close()
